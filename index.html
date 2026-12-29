@@ -91,17 +91,8 @@ document.querySelectorAll('[data-cupom]').forEach(b=>b.onclick=async()=>{
  l.textContent=ok?'Copiado ✓':'Copiar';m.textContent=ok?'Cupom copiado! Cole no pagamento.':'Não foi possível copiar. Escreva PROMO27 no pagamento.';
  setTimeout(()=>{l.textContent='Copiar';m.textContent='Toque para copiar'},3000)});
 </script><script>
-(()=>{const d=document.getElementById('saida');let visto=false,armado=false,fundo=0,ultimo=0;
-const abrir=()=>{if(visto||d.open)return;visto=true;d.showModal()};
+(()=>{const d=document.getElementById('saida');
+document.querySelectorAll('[data-comprar]').forEach(b=>b.onclick=()=>d.showModal());
 d.querySelector('.fechar').onclick=()=>d.close();
-d.onclick=e=>{if(e.target===d)d.close()};
-document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=0)abrir()});
-const armar=()=>{if(armado)return;armado=true;try{history.pushState({saida:1},'')}catch(e){}};
-['pointerdown','keydown'].forEach(n=>addEventListener(n,armar,{once:true,passive:true}));
-addEventListener('popstate',abrir);
-let saiuComprar=false;
-document.addEventListener('click',e=>{if(e.target.closest('[data-comprar],.btn'))saiuComprar=true},true);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!saiuComprar)abrir()});
-addEventListener('scroll',()=>{const y=scrollY,t=Date.now();if(y>fundo){fundo=y;ultimo=t}else if(fundo>1500&&fundo-y>700&&t-ultimo<1500)abrir();if(t-ultimo>1500){fundo=y;ultimo=t}},{passive:true});
-})();
+d.onclick=e=>{if(e.target===d)d.close()};})();
 </script></body></html>
